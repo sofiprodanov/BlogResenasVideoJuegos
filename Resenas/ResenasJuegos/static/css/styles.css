@@ -1,0 +1,265 @@
+/* Scrollbar personalizada reutilizable */
+.scrollbar-purple {
+  --sb-track-color: #0B071A;
+  --sb-thumb-color: #622bbf;
+  --sb-thumb-border-color: #130C2A;
+  --sb-size: 6px;
+}
+
+/* Estilos para navegadores con WebKit (Chrome, Edge, Safari) */
+.scrollbar-purple::-webkit-scrollbar {
+  width: var(--sb-size);
+}
+
+.scrollbar-purple::-webkit-scrollbar-track {
+  background: var(--sb-track-color);
+  border-radius: 3px;
+}
+
+.scrollbar-purple::-webkit-scrollbar-thumb {
+  background: var(--sb-thumb-color);
+  border-radius: 3px;
+  border: 1px solid var(--sb-thumb-border-color);
+}
+
+/* Estilo para navegadores que soportan scrollbar-color (Firefox) */
+@supports not selector(::-webkit-scrollbar) {
+  .scrollbar-purple {
+    scrollbar-width: thin;
+    scrollbar-color: var(--sb-thumb-color) var(--sb-track-color);
+  }
+}
+
+
+
+
+
+/* FLIP CARD Y FLECHAS */
+/* Contenedor scrolleable horizontal */
+.hide-scrollbar {
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  gap: 1rem;
+  padding: 0 1rem;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  /* Oculta barra en Firefox */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+  /* Oculta barra en WebKit */
+}
+
+/* Mostrar flechas en desktop solo al hover del section padre .group */
+@media (hover: hover) and (pointer: fine) {
+  .md\:group-hover\:opacity-100 {
+    opacity: 0.8;
+  }
+
+  .group:hover .md\:group-hover\:opacity-100 {
+    opacity: 1;
+  }
+}
+
+/* En mobile/tablet: flechas siempre visibles */
+@media (pointer: coarse) {
+  .md\:group-hover\:opacity-100 {
+    opacity: 1 !important;
+  }
+}
+
+/* Flip card utilidades */
+.h-80 {
+  height: 20rem;
+}
+
+.h-72 {
+  height: 18rem;
+}
+
+.h-64 {
+  height: 16rem;
+}
+
+.min-w-\[280px\] {
+  min-width: 280px;
+}
+
+.min-w-\[240px\] {
+  min-width: 240px;
+}
+
+.min-w-\[220px\] {
+  min-width: 220px;
+}
+
+[perspective\:1000px] {
+  perspective: 1000px;
+}
+
+[transform-style\:preserve-3d] {
+  transform-style: preserve-3d;
+}
+
+[backface-visibility\:hidden] {
+  backface-visibility: hidden;
+}
+
+/* Flip card responsive */
+@media (max-width: 767px) {
+
+  /* mobile y tablet */
+  .group {
+    cursor: pointer;
+  }
+}
+
+/* Transiciones suaves al girar */
+.group,
+.group>div {
+  transition: transform 0.5s;
+}
+
+/* Tamaño de texto y paddings adaptativos */
+@media (max-width: 767px) {
+  .group h1 {
+    font-size: 1rem;
+  }
+
+  .group p {
+    font-size: 0.75rem;
+  }
+
+  .group a {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .group div {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .group h1 {
+    font-size: 1.125rem;
+  }
+
+  .group p {
+    font-size: 0.875rem;
+  }
+
+  .group a {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+  }
+
+  .group div {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+}
+
+
+
+
+
+
+
+
+
+/* Estilos para el formulario de inicio de sesión y registro */
+/* Animaciones del botón */
+.shift-left {
+  transform: translateX(-120%);
+  transition: transform 0.3s ease;
+}
+
+.shift-right {
+  transform: translateX(120%);
+  transition: transform 0.3s ease;
+}
+
+.shift-top {
+  transform: translateY(-100%);
+  transition: transform 0.3s ease;
+}
+
+.shift-bottom {
+  transform: translateY(40%);
+  transition: transform 0.3s ease;
+}
+
+.no-shift {
+  transform: translate(0%, 0%);
+  transition: transform 0.3s ease;
+}
+
+/* Autofill personalizado */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 30px var(--color-darker-morado) inset !important;
+  -webkit-text-fill-color: var(--color-text-light) !important;
+}
+
+/* Efecto de vidrio para el formulario */
+.backdrop-blur {
+  backdrop-filter: blur(8px);
+}
+
+/* HOVER para desktop */
+@media (hover: hover) and (pointer: fine) {
+  .flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+/* TAP para mobile (sin necesidad de JS) */
+@media (hover: none) and (pointer: coarse) {
+  .flip-card:active .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+/* --- Flip Hint (solo visible en mobile) --- */
+.mobile-flip-hint {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+.rotate-icon {
+  font-size: 1.5rem;
+  animation: rotateHint 1.5s infinite ease-in-out;
+}
+
+@keyframes rotateHint {
+
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  50% {
+    transform: rotate(180deg);
+  }
+}
+
+/* Mostrar el hint solo en dispositivos táctiles */
+@media (hover: none) and (pointer: coarse) {
+  .mobile-flip-hint {
+    display: flex;
+  }
+}
+
+bile-flip-hint {
+  display: flex;
+}

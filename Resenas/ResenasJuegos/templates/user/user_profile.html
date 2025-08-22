@@ -1,0 +1,118 @@
+{% extends 'layouts/general_layout.html' %}
+{% load static %}
+
+{% block title_layout %} | Mi Perfil {% endblock title_layout %}
+
+{% block content_layout %}
+
+<div class="relative w-full h-48 bg-cover bg-center" style="background: url('{% static 'assets/login_register/fondo.png' %}') no-repeat center center; background-size: cover;">
+
+</div>
+
+<div class="relative max-w-6xl mx-auto px-6 -mt-16">
+
+    <!-- Avatar flotante -->
+    <div class="flex justify-center">
+        <div
+            class="w-32 h-32 rounded-full border-4 border-accent-blue overflow-hidden bg-light-morado shadow-lg flex items-center justify-center relative">
+            {% if user.avatar %}
+            <img src="{{ user.avatar.url }}" alt="Avatar de {{ user.alias|default:user.username }}"
+                class="w-full h-full object-cover" onerror="replaceWithIcon(this);">
+            {% else %}
+            <i class="fa fa-user text-6xl text-accent-blue" style="margin-top: 8px;"></i>
+            {% endif %}
+        </div>
+    </div>
+
+
+
+    <!-- Nombre y botones -->
+    <div class="mt-4 text-center">
+        <h1 class="text-2xl font-bold text-light">{{ user.alias|default:user.username }}</h1>
+
+        <div class="mt-3 space-x-4">
+            <a href="{% url 'edit_profile' %}"
+                class="inline-block px-4 py-2 bg-accent-blue text-light rounded-full hover:bg-accent-blue-hover transition">
+                Editar Perfil
+            </a>
+            <a href="{% url 'logout' %}"
+                class="inline-block px-4 py-2 bg-status-hot text-light rounded-full hover:bg-red-700 transition">Cerrar Sesión</a>
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Contenido en dos columnas -->
+    <div class="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- Columna izquierda -->
+        <div class="space-y-4">
+
+            <!-- Biografia -->
+            <div class="bg-darker-morado-transparent rounded-xl p-4 border border-accent-blue">
+                <h2 class="text-light font-bold mb-2">Biografía</h2>
+                <p class="text-medium">
+                    {% if request.user.bio %}
+                        {{ request.user.bio }}
+                    {% else %}
+                        No has agregado una biografía aún.
+                    {% endif %}
+                </p>
+            </div>
+
+            <!-- Estadisticas -->
+            <div class="bg-darker-morado-transparent rounded-xl p-4 border border-accent-blue">
+                <h2 class="text-light font-bold mb-2">Estadísticas</h2>
+                <p class="text-medium">
+                    Juegos Favoritos: {{ request.user.favorite.count }}
+                </p>
+            </div>
+        </div>
+
+        <!-- Columna derecha (2 columnas de ancho) -->
+        <div class="lg:col-span-2 space-y-6">
+
+            <!-- Liked Games -->
+            <div class="bg-darker-morado-transparent rounded-xl p-6 border border-accent-blue">
+                <h2 class="text-light font-bold mb-4">Tus juegos favoritos</h2>
+                {% if request.user.favorite.exists %}
+                <ul class="space-y-3">
+                    {% for fav in request.user.favorite.all %}
+                    <li
+                        class="flex items-center justify-between bg-dark-morado rounded-lg p-3 hover:bg-accent-blue/20 transition">
+                        <a href="{% url 'post_detail' slug=fav.post.slug %}"
+                            class="text-light font-semibold">
+                            {{ fav.post.title }}
+                        </a>
+                        <span class="text-sm text-medium">❤️</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="text-medium text-center">
+                    Todavía no marcaste ningún juego como favorito.
+                </p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock content_layout %}
+
+{% block scripts %}
+<script>
+    function replaceWithIcon(imgElement) {
+        const parent = imgElement.parentElement;
+        if (parent) {
+            const icon = document.createElement('i');
+            icon.className = 'fa fa-user text-6xl text-accent-blue';
+            icon.style.marginTop = '8px';
+            parent.innerHTML = '';
+            parent.appendChild(icon);
+        }
+    }
+</script>
+{% endblock scripts %}
+

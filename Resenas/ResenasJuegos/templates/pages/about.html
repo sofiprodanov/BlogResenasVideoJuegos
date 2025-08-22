@@ -1,0 +1,98 @@
+{% extends 'layouts/general_layout.html' %}
+{% load static %}
+
+{% block title_layout %} | Sobre Nosotros {% endblock title_layout %}
+
+{% block content_layout %}
+<section class="text-white py-12 px-6 md:px-12">
+  <div class="max-w-5xl mx-auto text-center">
+    <h1 class="text-4xl font-bold mb-4">Sobre Nosotros</h1>
+    <p class="text-lg leading-relaxed">
+        Somos un equipo de cuatro entusiastas de los videojuegos que unimos fuerzas en el Informatorio para crear <strong>Hit or Quit</strong>, una plataforma pensada para compartir nuestras reseñas, opiniones y descubrimientos sobre el mundo gamer.
+    </p>
+    <p class="text-lg leading-relaxed mt-4">
+        Este proyecto es mucho más que un trabajo práctico: es una forma de expresar lo que nos apasiona. Nos propusimos hacer un sitio donde las reseñas sean claras, entretenidas y visuales. Si un juego es un HIT, lo vas a saber. Y si no... también.
+    </p>
+    <p class="text-lg leading-relaxed mt-4">
+        Publicamos reseñas de todo tipo de juegos: desde shooters hasta puzzles, desde aventuras intensas hasta simuladores de belleza. Nuestra meta es ayudarte a elegir en qué vale la pena invertir tu tiempo gamer.
+    </p>
+    <p class="italic text-lg mt-4">
+        “A veces puntuamos con estrellas. A veces con memes. Pero siempre con el joystick en la mano y el corazón gamer en la otra.”
+    </p>
+    <p class="text-lg mt-4"> 
+        ¿Querés sugerir un juego? ¿Encontraste un bug? ¿Tenés una idea loca? <a
+        href="mailto:contacto@hitquit.com?subject=Consulta%20desde%20el%20sitio%20web&body=Hola%2C%20quer%C3%ADa%20hacerles%20una%20consulta..."
+        class="text-accent font-bold underline hover:opacity-80 transition-opacity duration-200" >Contactanos</a> y sumate a la comunidad de Hit or Quit.
+    </p>
+  </div>
+
+  <!-- NUESTRO EQUIPO -->
+  <section class="py-12 px-4 bg-light-purple text-black">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-4xl text-white font-bold text-center mb-12">Nuestro Equipo</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+        <!-- Sofía -->
+        <div class="bg-white text-black rounded-2xl shadow-md p-6 text-center transition-all transform hover:-translate-y-3 hover:shadow-2xl hover:scale-[1.03] duration-300">
+          <img src="{% static 'assets/about_us/profile_sofi.png' %}" alt="Sofía Prodanov" class="w-32 h-32 mx-auto object-cover mb-4 rounded-full sm:rounded-xl">
+          <h3 class="text-xl font-semibold">Sofía Prodanov</h3>
+          <p class="text-sm text-gray-600 mb-2">Frontend Developer</p>
+          <div class="flex justify-center gap-4 mt-3 text-xl">
+            <a href="https://github.com/sofiprodanov" class="hover:scale-110 transition-transform" title="GitHub">
+              <i class="fab fa-github text-black"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/sofia-prodanov-367339191/" class="hover:scale-110 transition-transform" title="LinkedIn">
+              <i class="fab fa-linkedin text-[#0077B5]"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Santiago -->
+        <div class="bg-white text-black rounded-2xl shadow-md p-6 text-center transition-all transform hover:-translate-y-3 hover:shadow-2xl hover:scale-[1.03] duration-300">
+          <img src="{% static 'assets/about_us/profile_santi.png' %}" alt="Santiago Pozzi" class="w-32 h-32 mx-auto object-cover mb-4 rounded-full sm:rounded-xl">
+          <h3 class="text-xl font-semibold">Santiago Pozzi</h3>
+          <p class="text-sm text-gray-600 mb-2">Fullstack Developer</p>
+          <div class="flex justify-center gap-4 mt-3 text-xl">
+            <a href="https://github.com/PozziSanti?tab=repositories" class="hover:scale-110 transition-transform" title="GitHub">
+              <i class="fab fa-github text-black"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/santiago-mart%C3%ADn-pozzi-326b91270/" class="hover:scale-110 transition-transform" title="LinkedIn">
+              <i class="fab fa-linkedin text-[#0077B5]"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Fernando -->
+        <div class="bg-white text-black rounded-2xl shadow-md p-6 text-center transition-all transform hover:-translate-y-3 hover:shadow-2xl hover:scale-[1.03] duration-300">
+          <img src="{% static 'assets/about_us/profile_fer.png' %}" alt="Fernando Suarez" class="w-32 h-32 mx-auto object-cover mb-4 rounded-full sm:rounded-xl">
+          <h3 class="text-xl font-semibold">Fernando Suárez</h3>
+          <p class="text-sm text-gray-600 mb-2">Backend Developer</p>
+          <div class="flex justify-center gap-4 mt-3 text-xl">
+            <a href="https://github.com/adriansuarez1999" class="hover:scale-110 transition-transform" title="GitHub">
+              <i class="fab fa-github text-black"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/adrian-suárez-ba4297379" class="hover:scale-110 transition-transform" title="LinkedIn">
+              <i class="fab fa-linkedin text-[#0077B5]"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Matías -->
+        <div class="bg-white text-black rounded-2xl shadow-md p-6 text-center transition-all transform hover:-translate-y-3 hover:shadow-2xl hover:scale-[1.03] duration-300">
+          <img src="{% static 'assets/about_us/profile_mati.png' %}" alt="Matías Gnus" class="w-32 h-32 mx-auto object-cover mb-4 rounded-full sm:rounded-xl">
+          <h3 class="text-xl font-semibold">Matías Gnus</h3>
+          <p class="text-sm text-gray-600 mb-2">Backend Developer</p>
+          <div class="flex justify-center gap-4 mt-3 text-xl">
+            <a href="https://github.com/ThunderPan34" class="hover:scale-110 transition-transform" title="GitHub">
+              <i class="fab fa-github text-black"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/matías-miguel-gnus-111234368/" class="hover:scale-110 transition-transform" title="LinkedIn">
+              <i class="fab fa-linkedin text-[#0077B5]"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+{% endblock %}

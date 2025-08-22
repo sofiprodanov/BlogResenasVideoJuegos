@@ -1,0 +1,75 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hit or Quit{% block title_layout %}{% endblock title_layout %}</title>
+    <link rel="icon" href="{% static 'assets/header_icons/favicon1.ico' %}" type="image/x-icon" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
+    {% block extra_head_layout %}{% endblock extra_head_layout %}
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="module" src="{% static 'js/tailwind.js' %}" async></script>
+
+    <style type="text/tailwindcss">
+        @theme {
+            --color-primary-morado: #130C2A;
+            --color-darker-morado: #0B071A;
+            --color-light-morado: #241D44;
+            --color-darker-morado-transparent: rgba(11, 7, 26, 0.8);
+
+            --color-text-light: #f0f1f4;
+            --color-text-medium: #A7A1B8;
+
+            --color-accent-blue: #622bbf ;
+            --color-accent-blue-hover: #4F46E5;
+
+            --color-status-new: #10B981;
+            --color-status-hot: #EF4444;
+            --color-status-top: #F59E0B;
+        }
+        @layer base {
+            body {
+                @apply text-text-light;
+            }
+            html{
+                font-family: 'Fredoka', sans-serif;
+            }
+        }
+    </style>
+
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
+</head>
+
+<body class="min-w-[280px] bg-primary-morado flex flex-col">
+
+    <!-- CONTENEDOR SCROLLEABLE PRINCIPAL -->
+    <div id="main-content-wrapper" class="flex flex-grow overflow-y-auto scrollbar-purple">
+
+        <!-- SIDEBAR (con su scroll independiente) -->
+        {% include 'components/ui/sidebar.html' %}
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="flex-grow">
+            {% block content_layout %}{% endblock content_layout %}
+        </main>
+    </div>
+    
+    <!-- Scripts adicionales desde layouts hijos -->
+    {% block scripts %}{% endblock scripts %}
+
+</body>
+{% load django_browser_reload %}
+{% django_browser_reload_script %}
+
+</html>

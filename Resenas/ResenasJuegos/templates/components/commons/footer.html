@@ -1,0 +1,21 @@
+<footer class="text-lg text-text-medium text-left py-2">
+  <div class="mb-6 flex justify-center">
+    <a href="mailto:contacto@hitorquit.com?subject=Consulta%20desde%20el%20sitio%20web&body=Hola%2C%20quer%C3%ADa%20hacerles%20una%20consulta..."
+      class="inline-flex items-center space-x-2 bg-purple-800 hover:bg-purple-800 text-white font-semibold px-5 py-2 rounded-full transition-colors duration-300">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+        stroke-width="2">
+        <rect x="2" y="6" width="20" height="12" stroke-linejoin="miter" rx="0" ry="0" />
+        <path stroke-linecap="square" stroke-linejoin="miter" d="M2 6l10 7 10-7" />
+      </svg>
+      <span>Contáctanos</span>
+    </a>
+  </div>
+
+  <ul class="flex flex-col space-y-2 ml-2">
+    <li><a href="{% url 'about' %}" class="hover:underline">Acerca de</a></li>
+    <li><a href="{% url 'terms' %}" class="hover:underline">Términos y Condiciones</a></li>
+    <li><a href="{% url 'privacy' %}" class="hover:underline">Privacidad</a></li>
+  </ul>
+
+  <p class="mt-15">&copy; 2025 Hit or Quit.</p>
+</footer>
